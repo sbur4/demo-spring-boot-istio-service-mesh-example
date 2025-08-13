@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  spring-boot-app:
+    container_name: spring-boot-istio-container-name
+    image: demo-spring-boot-istio-service-mesh:1.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
